@@ -1,0 +1,23 @@
+using Microsoft.Extensions.DependencyInjection;
+
+namespace CrmApp;
+
+public static class CrmServiceCollectionExtensions
+{
+    public static IServiceCollection AddCrmServices(this IServiceCollection services)
+    {
+        services.AddSingleton<ICustomerService, CrmService>();
+        services.AddSingleton<INoteService, NoteService>();
+        services.AddSingleton<IReportService, ReportService>();
+        services.AddSingleton<IMailSender>(_ => new ConsoleMailSender(Console.Out));
+
+        services.AddSingleton<IPricingRule, StandardPricing>();
+        services.AddSingleton<IPricingRule, PremiumPricing>();
+        services.AddSingleton<IPricingRule, VipPricing>();
+        services.AddSingleton<PriceCalculator>();
+        services.AddSingleton<IClock, SystemClock>();
+        services.AddSingleton<NoteStatusChecker>();
+
+        return services;
+    }
+}

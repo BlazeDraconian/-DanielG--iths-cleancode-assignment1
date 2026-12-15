@@ -1,5 +1,7 @@
 @page "/notes"
 @rendermode InteractiveServer
+@inject INoteService NoteSvc
+@inject ICustomerService CustomerSvc
 
 <PageTitle>Anteckningar</PageTitle>
 
@@ -33,7 +35,6 @@
 </div>
 
 @code {
-    private ICrmService svc = new CrmService();
     private List<Note> notes = new();
     private int customerId = 1;
     private string text = "";
