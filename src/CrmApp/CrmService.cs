@@ -53,7 +53,11 @@ public class CrmService : ICrmService
 
     public void Archive(int id)
     {
-        GetById(id)?.Archive();
+        var customer = GetById(id);
+        if (customer == null) return;
+        if (!customer.CanBeArchived)
+            throw new NotSupportedException("Premiumkunder kan inte arkiveras");
+        customer.Archive();
     }
 
     public List<Customer> Search(string q)
