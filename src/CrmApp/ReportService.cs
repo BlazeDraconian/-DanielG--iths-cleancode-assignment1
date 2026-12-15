@@ -23,7 +23,7 @@ public class ReportService
     public string ExportCsv()
     {
         var csv = "id;namn;epost\n";
-        foreach(var customers in Store.Customers)
+        foreach(var customer in Store.Customers)
             csv += customer.Id + ";" + customer.Name + ";" + customer.Email + "\n";
         return csv;
 

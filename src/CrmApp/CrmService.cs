@@ -71,10 +71,9 @@ public class CrmService : ICrmService
 
     public double GetTotalValue() => Store.Customers.Sum(c => c.DealValue);
 
-    public void SendWelcomeMail(Customer c)
-    {
-        Console.WriteLine("Skickar mejl till " + c.Email + ": Välkommen " + c.Name);
-    }
+    private readonly ConsoleMailSender _mail = new(Console.Out);
+
+    public void SendWelcomeMail(Customer c) => _mail.SendWelcomeMail(c);
 
     private readonly ReportService _reports = new();
 
