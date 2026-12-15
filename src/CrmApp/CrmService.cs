@@ -1,24 +1,6 @@
 namespace CrmApp;
 
-public interface ICrmService
-{
-    List<Customer> GetAll();
-    Customer? GetById(int id);
-    void Add(Customer c);
-    void Update(Customer c);
-    void Delete(int id);
-    void Archive(int id);
-    List<Customer> Search(string q);
-    List<Note> GetNotes();
-    void AddNote(Note n);
-    void DeleteNote(int id);
-    double GetTotalValue();
-    void SendWelcomeMail(Customer c);
-    string Stats();
-    string ExportCsv();
-}
-
-public class CrmService : ICrmService
+public class CrmService : ICustomerService
 {
     public List<Customer> GetAll() => Store.Customers;
 
@@ -67,20 +49,7 @@ public class CrmService : ICrmService
             .ToList();
     }
 
-    private readonly NoteService _notes = new();
-
-    public List<Note> GetNotes() => _notes.GetNotes();
-    public void AddNote(Note n) => _notes.AddNote(n);
-    public void DeleteNote(int id) => _notes.DeleteNote(id);
 
     public double GetTotalValue() => Store.Customers.Sum(c => c.DealValue);
 
-    private readonly ConsoleMailSender _mail = new(Console.Out);
-
-    public void SendWelcomeMail(Customer c) => _mail.SendWelcomeMail(c);
-
-    private readonly ReportService _reports = new();
-
-    public string Stats() => _reports.Stats();
-    public string ExportCsv() => _reports.ExportCsv();
 }
