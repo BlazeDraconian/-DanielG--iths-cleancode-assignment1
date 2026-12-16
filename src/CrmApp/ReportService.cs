@@ -1,6 +1,6 @@
 namespace CrmApp;
 
-public class ReportService
+public class ReportService : IReportService
 {
     private static readonly string[] ReportedStatuses = { "Active", "Lead", "Lost" };
 

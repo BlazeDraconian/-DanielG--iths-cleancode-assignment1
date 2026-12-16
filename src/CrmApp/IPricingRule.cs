@@ -24,6 +24,12 @@ public class VipPricing : IPricingRule
     public double CalculatePrice(double price) => price * 1.25 - price * 0.2;
 }
 
+public class TrialPricing : IPricingRule
+{
+    public string CustomerType => "Trial";
+    public double CalculatePrice(double price) => price;
+}
+
 public class PriceCalculator
 {
     private readonly Dictionary<string, IPricingRule> _rulesByCustomerType;

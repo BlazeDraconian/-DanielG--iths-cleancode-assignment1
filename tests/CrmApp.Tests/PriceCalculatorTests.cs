@@ -6,7 +6,7 @@ public class PriceCalculatorTests
 {
     private class GoldPricing : IPricingRule
     {
-        public string CustommerType => "Gold";
+        public string CustomerType => "Gold";
         public double CalculatePrice(double price) => price * 0.8;
     }
 
@@ -78,5 +78,24 @@ public class PriceCalculatorTests
 
         Assert.Throws<ArgumentException>(() => new PriceCalculator(rules));
     }
+
+
+    [Fact]
+    public void Trial_rule_charges_no_vat()
+    {
+        var rule = new TrialPricing();
+
+        Assert.Equal("Trial", rule.CustomerType);
+        Assert.Equal(100, rule.CalculatePrice(100));
+    }
+
+    [Fact]
+    public void Calculator_prices_a_trial_customer_without_vat()
+    {
+        var calculator = CreateCalculator(new TrialPricing());
+
+        Assert.Equal(100, calculator.Calc(new Customer { Type = "Trial"}, 100));
+    }
+
 }
-}
+

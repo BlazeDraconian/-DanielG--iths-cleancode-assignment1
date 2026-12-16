@@ -1,8 +1,8 @@
 namespace CrmApp;
 
-public class ConsoleMailSender
+public class ConsoleMailSender : IMailSender
 {
-    private readonly Textwriter _output;
+    private readonly TextWriter _output;
 
     public ConsoleMailSender(TextWriter output)
     {

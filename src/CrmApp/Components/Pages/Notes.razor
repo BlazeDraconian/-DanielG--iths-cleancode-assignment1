@@ -24,7 +24,7 @@
 <h2>Ny anteckning</h2>
 <div>
     <select @bind="customerId">
-        @foreach (var c in svc.GetAll())
+        @foreach (var c in CustomerSvc.GetAll())
         {
             <option value="@c.Id">@c.Name</option>
         }
@@ -42,19 +42,19 @@
 
     protected override void OnInitialized()
     {
-        notes = svc.GetNotes();
+        notes = NoteSvc.GetNotes();
     }
 
     private void Add()
     {
-        svc.AddNote(new Note { CustomerId = customerId, Text = text, Due = due });
+        NoteSvc.AddNote(new Note { CustomerId = customerId, Text = text, Due = due });
         text = "";
-        notes = svc.GetNotes();
+        notes = NoteSvc.GetNotes();
     }
 
     private void Remove(int id)
     {
-        svc.DeleteNote(id);
-        notes = svc.GetNotes();
+        NoteSvc.DeleteNote(id);
+        notes = NoteSvc.GetNotes();
     }
 }

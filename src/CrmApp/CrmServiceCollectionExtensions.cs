@@ -17,6 +17,7 @@ public static class CrmServiceCollectionExtensions
         services.AddSingleton<PriceCalculator>();
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<NoteStatusChecker>();
+        services.AddSingleton<IPricingRule, TrialPricing>();
 
         return services;
     }

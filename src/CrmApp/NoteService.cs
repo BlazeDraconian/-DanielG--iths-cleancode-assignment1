@@ -1,6 +1,6 @@
 namespace CrmApp;
 
-public class NoteService
+public class NoteService : INoteService
 {
     public List<Note> GetNotes() => Store.Notes;
 

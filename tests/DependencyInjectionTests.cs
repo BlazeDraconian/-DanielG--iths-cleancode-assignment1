@@ -54,4 +54,12 @@ public class DependencyInjectionTests
     {
         Assert.NotNull(BuildProvider().GetRequiredService<NoteStatusChecker>());
     }
+
+    [Fact]
+    public void Trial_customer_is_priced_without_vat_when_built_by_the_container()
+    {
+        var calculator = BuildProvider().GetRequiredService<Pricecalculator>();
+
+        Assert.Equal(100, calculator.Calc(new Customer { Type = "Trial"}, 100));
+    }
 }

@@ -59,6 +59,7 @@
         <option>Standard</option>
         <option>Premium</option>
         <option>VIP</option>
+        <option>Trial</option>
     </select>
     <input type="number" step="0.01" placeholder="Dealvärde" @bind="dealValue" />
     <button @onclick="Save">Spara</button>
@@ -85,9 +86,9 @@
 
     private void Load()
     {
-        all = svc.GetAll();
-        total = svc.GetTotalValue();
-        stats = svc.Stats();
+        all = CustomerSvc.GetAll();
+        total = CustomerSvc.GetTotalValue();
+        stats = ReportSvc.Stats();
         Paginate();
     }
 
@@ -98,7 +99,7 @@
 
     private void DoSearch()
     {
-        all = svc.Search(search);
+        all = CustomerSvc.Search(search);
         page = 0;
         Paginate();
     }
@@ -133,13 +134,13 @@
 
     private void Archive(int id)
     {
-        svc.Archive(id);
+        CustomerSvc.Archive(id);
         Load();
     }
 
     private void Remove(int id)
     {
-        svc.Delete(id);
+        CustomerSvc.Delete(id);
         Load();
     }
 
@@ -165,13 +166,13 @@
                             tmp.Type = type;
                             tmp.Status = "Lead";
                             tmp.DealValue = dealValue;
-                            svc.Add(tmp);
-                            svc.SendWelcomeMail(tmp);
+                            CustomerSvc.Add(tmp);
+                            MailSender.SendWelcomeMail(tmp);
                         }
                         catch { }
                         msg = "Sparat!";
                         name = ""; email = ""; company = ""; dealValue = 0;
-                        stats = svc.Stats();
+                        stats = ReportSvc.Stats();
                         Load();
                     }
                     else { msg = "Ogiltig e-post"; }
