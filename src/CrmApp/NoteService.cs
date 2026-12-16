@@ -6,7 +6,7 @@ public class NoteService : INoteService
 
     public void AddNote(Note note)
     {
-        note.Id = Store.Notes.Count + 1;
+        note.Id = Store.Notes.Select(n => n.Id).DefaultIfEmpty(0).Max() + 1;
         Store.Notes.Add(note);
     }
 

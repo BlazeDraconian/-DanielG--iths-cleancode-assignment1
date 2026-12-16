@@ -10,7 +10,7 @@ public class CrmService : ICustomerService
     {
         if (Store.Customers.Any(x => x.Email == c.Email))
             throw new InvalidOperationException("E-post finns redan");
-        c.Id = Store.Customers.Count + 1;
+        c.Id = Store.Customers.Select(x => x.Id).DefaultIfEmpty(0).Max() + 1;
         Store.Customers.Add(c);
     }
 
@@ -45,8 +45,17 @@ public class CrmService : ICustomerService
     public List<Customer> Search(string q)
     {
         return Store.Customers
-            .Where(c => c.Name.Contains(q) || c.Company.ToLower().Contains(q.ToLower()))
+            .Where(c => c.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
+         || c.Company.Contains(q, StringComparison.OrdinalIgnoreCase))
             .ToList();
+    }
+
+    private static void Validate(Customer c)
+    {
+        if (!Helpers.IsValidEmail(c.Email))
+            throw new InvalidOperationException("Ogiltig e-post");
+        if (string.IsNullOrWhiteSpace(c.Name))
+            throw new InvalidOperationException("Namn saknas");
     }
 
 

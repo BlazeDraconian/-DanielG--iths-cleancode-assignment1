@@ -12,19 +12,21 @@ public class NoteServiceTests
         Store.Notes = new List<Note>();
     }
 
+
     [Fact]
-    public void AddNote_gives_id_equal_to_note_count_plus_one()
+    public void AddNote_after_a_delete_gives_a_unique_id()
     {
-        var first = new Note { CustomerId = 1, Text = "Ett" };
-        var second = new Note { CustomerId = 1, Text = "Två" };
+        _notes.AddNote(new Note { CustomerId = 1, Text = "Ett" });
+        _notes.AddNote(new Note { CustomerId = 1, Text = "Två" });
+        _notes.DeleteNote(1);
 
-        _notes.AddNote(first);
-        _notes.AddNote(second);
+        var third = new Note { CustomerId = 1, Text = "Tre" };
+        _notes.AddNote(third);
 
-        Assert.Equal(1, first.Id);
-        Assert.Equal(2, second.Id);
+        var ids = _notes.GetNotes().Select(n => n.Id).ToList();
+        Assert.Equal(ids.Count, ids.Distinct().Count());
+        Assert.Equal(3, third.Id);
     }
-
 
     [Fact]
     public void GetNotes_returns_the_added_notes()

@@ -17,9 +17,38 @@ public class EmailValidationCharacterizationTests
     }
 
     [Fact]
-    public void Null_email_throws_NullReferenceException()
+    public void Null_email_is_invalid()
     {
-        Assert.Throws<NullReferenceException>(() => Helpers.IsValidEmail(null!));
+        Assert.False(Helpers.IsValidEmail(null!));
+    }
+
+    [Fact]
+    public void Update_with_email_that_is_only_an_at_sign_throws()
+    {
+        var changes = new Customer { Id = 1, Name = "Anna", Email = "@" };
+
+        Assert.Throws<InvalidOperationException>(() => _svc.Update(changes));
+    }
+
+    [Fact]
+    public void Add_with_empty_name_throws_and_does_not_add()
+    {
+        Assert.Throws<InvalidOperationException>(() => _svc.Add(new Customer { Name = "", Email = "cecilia@example.test" }));
+        Assert.Equal(2, _svc.GetAll().Count);
+    }
+
+    [Fact]
+    public void Add_with_invalid_email_throws_and_does_not_add()
+    {
+        Assert.Throws<InvalidOperationException>(() => _svc.Add(new Customer { Name = "Cecilia", Email = "inte-en-epost" }));
+        Assert.Equal(2, _svc.GetAll().Count);
+    }
+
+    [Fact]
+    public void Add_with_duplicate_email_in_other_case_throws()
+    {
+        Assert.Throws<InvalidOperationException>(() => _svc.Add(new Customer { Name = "Annan Anna", Email = "ANNA@EXAMPLE.TEST" }));
+        Assert.Equal(2, _svc.GetAll().Count);
     }
 }
 

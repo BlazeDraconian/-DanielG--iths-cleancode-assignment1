@@ -4,8 +4,21 @@ public static class Helpers
 {
     public static bool IsValidEmail(string email)
     {
-        return email.Contains("@");
+        if (string.IsNullOrWhiteSpace(email) || email.Any(char.IsWhiteSpace))
+            return false;
+
+        var parts = email.Split('@');
+        if (parts.Length != 2)
+            return false;
+
+        var local = parts[0];
+        var domain = parts[1];
+        return local.Length > 0
+            && domain.Contains('.')
+            && !domain.StartsWith('.')
+            && !domain.EndsWith('.');
     }
+    
 
     public static string Money(double v)
     {
