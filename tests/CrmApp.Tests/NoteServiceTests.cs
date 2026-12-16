@@ -57,4 +57,16 @@ public class NoteServiceTests
 
         Assert.Single(_notes.GetNotes());
     }
+
+    [Fact]
+    public void DeleteNotesForCustomer_removes_only_that_customers_notes()
+    {
+        _notes.AddNote(new Note { CustomerId = 1, Text = "Anna 1" });
+        _notes.AddNote(new Note { CustomerId = 2, Text = "Bo 1" });
+        _notes.AddNote(new Note { CustomerId = 1, Text = "Anna 2" });
+
+        _notes.DeleteNotesForCustomer(1);
+
+        Assert.Equal("Bo 1", Assert.Single(_notes.GetNotes()).Text);
+    }
 }

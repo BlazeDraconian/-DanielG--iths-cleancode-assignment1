@@ -10,4 +10,5 @@ public interface ICustomerService
     void Archive(int id);
     List<Customer> Search(string q);
     double GetTotalValue();
+    ArchiveResult Archive(int id);
 }

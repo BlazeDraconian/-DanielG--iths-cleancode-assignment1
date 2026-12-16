@@ -44,10 +44,4 @@ public static class Helpers
     }
 }
 
-public static class Pricing
-{
-    private static readonly PriceCalculator Calculator =
-         new(new IPricingRule[] { new StandardPricing(), new PremiumPricing(), new VipPricing() });
 
-    public static double Calc(Customer c, double price) => Calculator.Calc(c, price);
-}

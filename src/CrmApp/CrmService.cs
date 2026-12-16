@@ -28,18 +28,26 @@ public class CrmService : ICustomerService
         old.DealValue = c.DealValue;
     }
 
+    private readonly INoteService _notes;
+
+    public CrmService(INoteService notes)
+    {
+        _notes = notes;
+    }
+
     public void Delete(int id)
     {
         Store.Customers.RemoveAll(c => c.Id == id);
+        _notes.DeleteNotesForCustomer(id);
     }
 
-    public void Archive(int id)
+    public void ArchiveResult Archive (int id)
     {
         var customer = GetById(id);
-        if (customer == null) return;
-        if (!customer.CanBeArchived)
-            throw new NotSupportedException("Premiumkunder kan inte arkiveras");
+        if (customer == null) return ArchiveResult.NotFound;
+        if (!customer.CanBeArchived) return ArchiveResult.NotAllowed;
         customer.Archive();
+        return ArchiveResult.Archived;
     }
 
     public List<Customer> Search(string q)
@@ -60,5 +68,4 @@ public class CrmService : ICustomerService
 
 
     public double GetTotalValue() => Store.Customers.Sum(c => c.DealValue);
-
 }

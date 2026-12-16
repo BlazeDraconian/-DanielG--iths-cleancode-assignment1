@@ -14,4 +14,9 @@ public class NoteService : INoteService
     {
         Store.Notes.RemoveAll(n =>  n.Id == id);
     }
+
+    public void DeleteNotesForCustomer(int customerId)
+    {
+        Store.Notes.RemoveAll(n => n.CustomerId == customerId);
+    }
 }

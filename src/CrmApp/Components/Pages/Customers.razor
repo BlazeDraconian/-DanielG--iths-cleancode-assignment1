@@ -34,7 +34,7 @@
             <td>@c.Type</td>
             <td>@c.Status</td>
             <td>@c.DealValue</td>
-            <td>@Pricing.Calc(c, c.DealValue)</td>
+            <td>@Prices.Calc(c, c.DealValue)</td>
             <td>
                 <button @onclick="() => Archive(c.Id)">Arkivera</button>
                 <button @onclick="() => Remove(c.Id)">Radera</button>
@@ -133,10 +133,15 @@
     }
 
     private void Archive(int id)
+{
+    msg = CustomerSvc.Archive(id) switch
     {
-        CustomerSvc.Archive(id);
-        Load();
-    }
+        ArchiveResult.NotAllowed => "Premiumkunder kan inte arkiveras",
+        ArchiveResult.NotFound => "Kunden finns inte längre",
+        _ => ""
+    };
+    Load();
+}
 
     private void Remove(int id)
     {

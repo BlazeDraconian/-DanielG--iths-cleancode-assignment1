@@ -46,8 +46,9 @@ public class CustomerArchiveServiceTests
     [Fact]
     public void Archiving_a_standard_customer_sets_status_to_Arkiverad()
     {
-        _svc.Archive(1);
+        var result = _svc.Archive(1);
 
+        Assert.Equal(ArchiveResult.Archived, result);
         Assert.Equal("Arkiverad", _svc.GetById(1)!.Status);
     }
 
@@ -60,18 +61,19 @@ public class CustomerArchiveServiceTests
     }
 
     [Fact]
-    public void Archiving_a_premium_customer_throws_and_keeps_the_status()
+    public void Archiving_a_premium_customer_is_refused_and_keeps_the_status()
     {
-        Assert.Throws<NotSupportedException>(() => _svc.Archive(2));
+        var result = _svc.Archive(2);
 
+        Assert.Equal(ArchiveResult.NotAllowed, result);
         Assert.Equal("Lead", _svc.GetById(2)!.Status);
     }
 
     [Fact]
-    public void Archiving_an_unknown_customer_does_nothing()
+    public void Archiving_an_unknown_customer_reports_that_it_was_not_found()
     {
-        var exception = Record.Exception(() => _svc.Archive(99));
+        var result = _svc.Archive(99);
 
-        Assert.Null(exception);
+        Assert.Equal(ArchiveResult.NotFound, result);
     }
 }
