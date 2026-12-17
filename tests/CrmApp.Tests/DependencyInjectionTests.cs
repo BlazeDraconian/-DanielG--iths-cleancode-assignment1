@@ -58,8 +58,29 @@ public class DependencyInjectionTests
     [Fact]
     public void Trial_customer_is_priced_without_vat_when_built_by_the_container()
     {
-        var calculator = BuildProvider().GetRequiredService<Pricecalculator>();
+        var calculator = BuildProvider().GetRequiredService<PriceCalculator>();
 
         Assert.Equal(100, calculator.Calc(new Customer { Type = "Trial"}, 100));
+    }
+
+
+    [Fact]
+    public void Repositories_resolve_to_the_in_memory_implementations()
+    {
+        var provider = BuildProvider();
+
+        Assert.IsType<InMemoryCustomerRepository>(provider.GetRequiredService<ICustomerRepository>());
+        Assert.IsType<InMemoryNoteRepository>(provider.GetRequiredService<INoteRepository>());
+    }
+
+    [Fact]
+    public void Customer_service_and_report_service_share_the_same_repository()
+    {
+        var provider = BuildProvider();
+
+        provider.GetRequiredService<ICustomerService>()
+            .Add(new Customer { Name = "Ny Kund", Email = "ny@example.test", Status = "Active" });
+
+        Assert.Contains("ny@example.test", provider.GetRequiredService<IReportService>().ExportCsv());
     }
 }

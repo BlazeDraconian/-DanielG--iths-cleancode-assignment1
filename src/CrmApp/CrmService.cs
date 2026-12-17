@@ -18,20 +18,17 @@ public class CrmService : ICustomerService
 
     public void Add(Customer c)
     {
-        if (_customers.GetAll().Any(x => x.Email == c.Email))
+        Validate(c);
+        if (_customers.GetAll().Any(x => string.Equals(x.Email, c.Email, StringComparison.OrdinalIgnoreCase)))
             throw new InvalidOperationException("E-post finns redan");
         _customers.Add(c);
-
     }
 
     public void Update(Customer c)
     {
         var old = GetById(c.Id);
         if (old == null) return;
-        if (c.Email.Contains("@") == false)
-            throw new InvalidOperationException("Ogiltig e-post");
-        if (c.Name == "")
-            throw new InvalidOperationException("Namn saknas");
+        Validate(c);
         old.Name = c.Name;
         old.Email = c.Email;
         old.Company = c.Company;
