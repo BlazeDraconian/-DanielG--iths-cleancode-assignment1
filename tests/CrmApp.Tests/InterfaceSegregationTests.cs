@@ -9,6 +9,7 @@ public class InterfaceSegregationTests
         public List<Note> GetNotes() => new() { new Note { Id = 1, Text = "Ring" } };
         public void AddNote(Note n) { }
         public void DeleteNote(int id) { }
+        public void DeleteNotesForCustomer(int customerId) { }
     }
 
     private static int CountNotes(INoteService notes) => notes.GetNotes().Count;

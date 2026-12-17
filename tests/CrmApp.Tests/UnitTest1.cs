@@ -77,7 +77,7 @@ public class PricingTests
     [Collection("Store")]
     public class CrmServiceTests
     {
-        private readonly ICustomerService _svc = new CrmService();
+        private readonly ICustomerService _svc = new CrmService(new NoteService());
 
         public CrmServiceTests()
         {

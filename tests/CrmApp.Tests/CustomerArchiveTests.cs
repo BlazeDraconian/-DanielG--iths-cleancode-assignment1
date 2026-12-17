@@ -30,7 +30,7 @@ public class CustomerLspTests
 [Collection("Store")]
 public class CustomerArchiveServiceTests
 {
-    private readonly ICustomerService _svc = new CrmService();
+    private readonly ICustomerService _svc = new CrmService(new NoteService());
 
     public CustomerArchiveServiceTests()
     {

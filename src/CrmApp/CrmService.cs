@@ -41,7 +41,7 @@ public class CrmService : ICustomerService
         _notes.DeleteNotesForCustomer(id);
     }
 
-    public void ArchiveResult Archive (int id)
+    public ArchiveResult Archive (int id)
     {
         var customer = GetById(id);
         if (customer == null) return ArchiveResult.NotFound;
