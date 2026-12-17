@@ -6,7 +6,7 @@ namespace CrmApp.Tests;
 public class CustomerDeletionTests
 {
     private readonly ICustomerService _customers;
-    private readonly INoteService _notes = new NoteService();
+    private readonly INoteService _notes;
 
     public CustomerDeletionTests()
     {
@@ -15,13 +15,14 @@ public class CustomerDeletionTests
             new Customer { Id = 1, Name = "Anna", Email = "anna@example.test" },
             new Customer { Id = 2, Name = "Bo", Email = "bo@example.test" },
         });
-        _customers = new CrmService(repo, new NoteService());
-        Store.Notes = new List<Note>
+        var noteRepo = new InMemoryNoteRepository(new List<Note>
         {
             new Note { Id = 1, CustomerId = 1, Text = "Anna 1" },
             new Note { Id = 2, CustomerId = 2, Text = "Bo 1" },
             new Note { Id = 3, CustomerId = 1, Text = "Anna 2" },
-        };
+        });
+        _notes = new NoteService(noteRepo);
+        _customers = new CrmService(repo, _notes);
     }
 
     [Fact]

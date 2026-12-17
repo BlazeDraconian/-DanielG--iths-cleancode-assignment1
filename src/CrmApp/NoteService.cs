@@ -2,21 +2,18 @@ namespace CrmApp;
 
 public class NoteService : INoteService
 {
-    public List<Note> GetNotes() => Store.Notes;
+    private readonly INoteRepository _notes;
 
-    public void AddNote(Note note)
+    public NoteService(INoteRepository notes)
     {
-        note.Id = Store.Notes.Select(n => n.Id).DefaultIfEmpty(0).Max() + 1;
-        Store.Notes.Add(note);
+        _notes = notes;
     }
 
-    public void DeleteNote(int id)
-    {
-        Store.Notes.RemoveAll(n =>  n.Id == id);
-    }
+    public List<Note> GetNotes() => _notes.GetAll().ToList();
 
-    public void DeleteNotesForCustomer(int customerId)
-    {
-        Store.Notes.RemoveAll(n => n.CustomerId == customerId);
-    }
+    public void AddNote(Note note) => _notes.Add(note);
+
+    public void DeleteNote(int id) => _notes.Remove(id);
+
+    public void DeleteNotesForCustomer(int customerId) => _notes.RemoveForCustomer(customerId);
 }

@@ -5,7 +5,7 @@ namespace CrmApp.Tests;
 [Collection("Store")]
 public class NoteServiceTests
 {
-    private readonly NoteService _notes = new();
+    private readonly NoteService _notes = new(new InMemoryNoteRepository());
 
     public NoteServiceTests()
     {
