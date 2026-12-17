@@ -23,9 +23,9 @@ public class InterfaceSegregationTests
     [Fact]
     public void Each_service_implements_its_own_narrow_interface()
     {
-        Assert.IsAssignableFrom<ICustomerService>(new CrmService(new NoteService()));
+        Assert.IsAssignableFrom<ICustomerService>(new CrmService(new InMemoryCustomerRepository(), new NoteService()));
         Assert.IsAssignableFrom<INoteService>(new NoteService());
-        Assert.IsAssignableFrom<IReportService>(new ReportService());
+        Assert.IsAssignableFrom<IReportService>(new ReportService(new InMemoryCustomerRepository()));
         Assert.IsAssignableFrom<IMailSender>(new ConsoleMailSender(new StringWriter()));
     }
 

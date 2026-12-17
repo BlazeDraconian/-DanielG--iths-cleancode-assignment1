@@ -12,9 +12,9 @@ public class CrmService : ICustomerService
     }
 
 
-    public List<Customer> GetAll() => Store.Customers;
+    public List<Customer> GetAll() => _customers.GetAll().ToList();
 
-    public Customer? GetById(int id) => Store.Customers.FirstOrDefault(c => c.Id == id);
+    public Customer? GetById(int id) => _customers.GetById(id);
 
     public void Add(Customer c)
     {

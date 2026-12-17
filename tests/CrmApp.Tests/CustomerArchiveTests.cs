@@ -40,6 +40,7 @@ public class CustomerArchiveServiceTests
             new PremiumCustomer { Id = 2, Name = "Bo", Email = "bo@example.test", Type = "Premium" },
             new Customer { Id = 3, Name = "Cecilia", Email = "cecilia@example.test", Type = "VIP" },
         });
+        _svc = new CrmService(repo, new NoteService());
         Store.Notes = new List<Note>();
     }
 
