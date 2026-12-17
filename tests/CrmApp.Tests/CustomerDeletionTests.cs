@@ -5,22 +5,22 @@ namespace CrmApp.Tests;
 [Collection("Store")]
 public class CustomerDeletionTests
 {
-    private readonly ICustomerService _customers = new CrmService(new NoteService());
-    private readonly INoteService _notes = new NoteService();
+    private readonly ICustomerService _customers;
+    private readonly INoteService _notes;
 
     public CustomerDeletionTests()
     {
-        Store.Customers = new List<Customer>
+        var repo = new InMemoryCustomerRepository(new List<Customer>
         {
             new Customer { Id = 1, Name = "Anna", Email = "anna@example.test" },
             new Customer { Id = 2, Name = "Bo", Email = "bo@example.test" },
-        };
-        Store.Notes = new List<Note>
+        });
+        var repo = new InMemoryCustomerRepository(new List<Note>
         {
             new Note { Id = 1, CustomerId = 1, Text = "Anna 1" },
             new Note { Id = 2, CustomerId = 2, Text = "Bo 1" },
             new Note { Id = 3, CustomerId = 1, Text = "Anna 2" },
-        };
+        });
     }
 
     [Fact]

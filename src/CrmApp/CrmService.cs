@@ -2,16 +2,26 @@ namespace CrmApp;
 
 public class CrmService : ICustomerService
 {
+    private readonly ICustomerRepository _customers;
+    private readonly INoteService _notes;
+
+    public CrmService(ICustomerRepository customers, INoteService notes)
+    {
+        _customers = customers;
+        _notes = notes;
+    }
+
+
     public List<Customer> GetAll() => Store.Customers;
 
     public Customer? GetById(int id) => Store.Customers.FirstOrDefault(c => c.Id == id);
 
     public void Add(Customer c)
     {
-        if (Store.Customers.Any(x => x.Email == c.Email))
+        if (_customers.GetAll().Any(x => x.Email == c.Email))
             throw new InvalidOperationException("E-post finns redan");
-        c.Id = Store.Customers.Select(x => x.Id).DefaultIfEmpty(0).Max() + 1;
-        Store.Customers.Add(c);
+        _customers.Add(c);
+
     }
 
     public void Update(Customer c)
@@ -28,16 +38,9 @@ public class CrmService : ICustomerService
         old.DealValue = c.DealValue;
     }
 
-    private readonly INoteService _notes;
-
-    public CrmService(INoteService notes)
-    {
-        _notes = notes;
-    }
-
     public void Delete(int id)
     {
-        Store.Customers.RemoveAll(c => c.Id == id);
+        _customers.Remove(id);
         _notes.DeleteNotesForCustomer(id);
     }
 
@@ -52,7 +55,7 @@ public class CrmService : ICustomerService
 
     public List<Customer> Search(string q)
     {
-        return Store.Customers
+        return _customers.GetAll()
             .Where(c => c.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
          || c.Company.Contains(q, StringComparison.OrdinalIgnoreCase))
             .ToList();
@@ -67,5 +70,5 @@ public class CrmService : ICustomerService
     }
 
 
-    public double GetTotalValue() => Store.Customers.Sum(c => c.DealValue);
+    public double GetTotalValue() => _customers.GetAll().Sum(c => c.DealValue);
 }

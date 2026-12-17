@@ -30,16 +30,16 @@ public class CustomerLspTests
 [Collection("Store")]
 public class CustomerArchiveServiceTests
 {
-    private readonly ICustomerService _svc = new CrmService(new NoteService());
+    private readonly ICustomerService _svc;
 
     public CustomerArchiveServiceTests()
     {
-        Store.Customers = new List<Customer>
+        var repo = new InMemoryCustomerRepository(new List<Customer>
         {
             new Customer { Id = 1, Name = "Anna", Email = "anna@example.test" },
             new PremiumCustomer { Id = 2, Name = "Bo", Email = "bo@example.test", Type = "Premium" },
             new Customer { Id = 3, Name = "Cecilia", Email = "cecilia@example.test", Type = "VIP" },
-        };
+        });
         Store.Notes = new List<Note>();
     }
 

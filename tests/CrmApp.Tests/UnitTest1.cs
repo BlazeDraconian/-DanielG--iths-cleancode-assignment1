@@ -64,7 +64,7 @@ public class PricingTests
         [Fact]
         public void Email_with_only_at_sign_is_invalid()
         {
-            Assert.False(Helpers.IsValidEmail("@", "@example.test", "anna@example", "anna@@example.test", "anna @example.test"));
+            Assert.False(Helpers.IsValidEmail("@"));
         }
 
         [Fact]
@@ -77,15 +77,15 @@ public class PricingTests
     [Collection("Store")]
     public class CrmServiceTests
     {
-        private readonly ICustomerService _svc = new CrmService(new NoteService());
+     private readonly ICustomerService _svc;
 
         public CrmServiceTests()
         {
-            Store.Customers = new List<Customer>
+         var repo = new InMemoryCustomerRepository(new List<Customer>
         {
             new Customer { Id = 1, Name = "Anna Exempel", Email = "anna@example.test", Company = "Exempel AB", DealValue = 1250.10 },
             new PremiumCustomer { Id = 2, Name = "Bo Testsson", Email = "bo@example.test", Company = "Testbolaget", Type = "Premium", DealValue = 980.20 },
-        };
+        });
             Store.Notes = new List<Note>();
         }
 

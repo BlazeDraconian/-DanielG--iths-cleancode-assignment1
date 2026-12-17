@@ -6,6 +6,7 @@ public static class CrmServiceCollectionExtensions
 {
     public static IServiceCollection AddCrmServices(this IServiceCollection services)
     {
+        services.AddSingleton<ICustomerRepository>(_ => new InMemoryCustomerRepository(Store.Customers));
         services.AddSingleton<ICustomerService, CrmService>();
         services.AddSingleton<INoteService, NoteService>();
         services.AddSingleton<IReportService, ReportService>();

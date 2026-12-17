@@ -22,48 +22,21 @@ public class EmailValidationCharacterizationTests
         Assert.False(Helpers.IsValidEmail(null!));
     }
 
-    [Fact]
-    public void Update_with_email_that_is_only_an_at_sign_throws()
-    {
-        var changes = new Customer { Id = 1, Name = "Anna", Email = "@" };
-
-        Assert.Throws<InvalidOperationException>(() => _svc.Update(changes));
-    }
-
-    [Fact]
-    public void Add_with_empty_name_throws_and_does_not_add()
-    {
-        Assert.Throws<InvalidOperationException>(() => _svc.Add(new Customer { Name = "", Email = "cecilia@example.test" }));
-        Assert.Equal(2, _svc.GetAll().Count);
-    }
-
-    [Fact]
-    public void Add_with_invalid_email_throws_and_does_not_add()
-    {
-        Assert.Throws<InvalidOperationException>(() => _svc.Add(new Customer { Name = "Cecilia", Email = "inte-en-epost" }));
-        Assert.Equal(2, _svc.GetAll().Count);
-    }
-
-    [Fact]
-    public void Add_with_duplicate_email_in_other_case_throws()
-    {
-        Assert.Throws<InvalidOperationException>(() => _svc.Add(new Customer { Name = "Annan Anna", Email = "ANNA@EXAMPLE.TEST" }));
-        Assert.Equal(2, _svc.GetAll().Count);
-    }
+  
 }
 
 [Collection("Store")]
 public class CrmServiceCharacterizationTests
 {
-    private readonly CrmService _svc = new();
+    private readonly CrmService _svc;
 
     public CrmServiceCharacterizationTests()
     {
-        Store.Customers = new List<Customer>
+        var repo = new InMemoryCustomerRepository(new List<Customer>
         {
             new Customer { Id = 1, Name = "Anna Exempel", Email = "anna@example.test", Company = "Exempel AB", DealValue = 1250.10 },
             new PremiumCustomer { Id = 2, Name = "Bo Testsson", Email = "bo@example.test", Company = "Testbolaget", Type = "Premium", DealValue = 980.20 },
-        };
+        });
         Store.Notes = new List<Note>();
     }
 
@@ -186,10 +159,10 @@ public class CrmServiceCharacterizationTests
     [Fact]
     public void Add_to_empty_list_gives_id_1()
     {
-        Store.Customers = new List<Customer>();
+        var emptySvc = new CrmService(new InMemoryCustomerRepository(), new NoteService());
         var customer = new Customer { Name = "Cecilia", Email = "cecilia@example.test" };
 
-        _svc.Add(customer);
+        emptySvc.Add(customer);
 
         Assert.Equal(1, customer.Id);
     }
@@ -212,5 +185,34 @@ public class CrmServiceCharacterizationTests
         _svc.Add(customer);
 
         Assert.Same(customer, _svc.GetById(customer.Id));
+    }
+
+    [Fact]
+    public void Update_with_email_that_is_only_an_at_sign_throws()
+    {
+        var changes = new Customer { Id = 1, Name = "Anna", Email = "@" };
+
+        Assert.Throws<InvalidOperationException>(() => _svc.Update(changes));
+    }
+
+    [Fact]
+    public void Add_with_empty_name_throws_and_does_not_add()
+    {
+        Assert.Throws<InvalidOperationException>(() => _svc.Add(new Customer { Name = "", Email = "cecilia@example.test" }));
+        Assert.Equal(2, _svc.GetAll().Count);
+    }
+
+    [Fact]
+    public void Add_with_invalid_email_throws_and_does_not_add()
+    {
+        Assert.Throws<InvalidOperationException>(() => _svc.Add(new Customer { Name = "Cecilia", Email = "inte-en-epost" }));
+        Assert.Equal(2, _svc.GetAll().Count);
+    }
+
+    [Fact]
+    public void Add_with_duplicate_email_in_other_case_throws()
+    {
+        Assert.Throws<InvalidOperationException>(() => _svc.Add(new Customer { Name = "Annan Anna", Email = "ANNA@EXAMPLE.TEST" }));
+        Assert.Equal(2, _svc.GetAll().Count);
     }
 }
