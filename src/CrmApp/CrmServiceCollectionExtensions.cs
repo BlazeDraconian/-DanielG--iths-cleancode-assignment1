@@ -6,8 +6,8 @@ public static class CrmServiceCollectionExtensions
 {
     public static IServiceCollection AddCrmServices(this IServiceCollection services)
     {
-        services.AddSingleton<ICustomerRepository>(_ => new InMemoryCustomerRepository(Store.Customers));
-        services.AddSingleton<INoteRepository>(_ => new InMemoryNoteRepository(Store.Notes));
+        services.AddSingleton<ICustomerRepository>(_ => new InMemoryCustomerRepository(SeedData.Customers()));
+        services.AddSingleton<INoteRepository>(_ => new InMemoryNoteRepository(SeedData.Notes()));
         services.AddSingleton<ICustomerService, CrmService>();
         services.AddSingleton<INoteService, NoteService>();
         services.AddSingleton<IReportService, ReportService>();

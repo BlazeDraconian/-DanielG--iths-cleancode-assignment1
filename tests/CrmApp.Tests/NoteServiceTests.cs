@@ -2,16 +2,9 @@ using CrmApp;
 
 namespace CrmApp.Tests;
 
-[Collection("Store")]
 public class NoteServiceTests
 {
     private readonly NoteService _notes = new(new InMemoryNoteRepository());
-
-    public NoteServiceTests()
-    {
-        Store.Notes = new List<Note>();
-    }
-
 
     [Fact]
     public void AddNote_after_a_delete_gives_a_unique_id()

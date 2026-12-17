@@ -2,7 +2,7 @@ using CrmApp;
 
 namespace CrmApp.Tests;
 
-[Collection("Store")]
+
 public class CustomerDeletionTests
 {
     private readonly ICustomerService _customers;

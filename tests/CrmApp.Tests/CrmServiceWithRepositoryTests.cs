@@ -2,7 +2,6 @@ using CrmApp;
 
 namespace CrmApp.Tests;
 
-[Collection("Store")]
 public class CrmServiceWithRepositoryTests
 {
     private static Customer NewCustomer(string name) =>
@@ -12,7 +11,7 @@ public class CrmServiceWithRepositoryTests
     public void Add_stores_the_customer_in_the_repository()
     {
         var repo = new InMemoryCustomerRepository();
-        var svc = new CrmService(repo, new NoteService(new InMemoryNoteRepository())());
+        var svc = new CrmService(repo, new NoteService(new InMemoryNoteRepository()));
         var anna = NewCustomer("Anna");
 
         svc.Add(anna);
@@ -26,7 +25,7 @@ public class CrmServiceWithRepositoryTests
     {
         var repo = new InMemoryCustomerRepository();
         repo.Add(NewCustomer("Anna"));
-        var svc = new CrmService(repo, new NoteService(new InMemoryNoteRepository())());
+        var svc = new CrmService(repo, new NoteService(new InMemoryNoteRepository()));
 
         Assert.Single(svc.GetAll());
     }
@@ -36,7 +35,7 @@ public class CrmServiceWithRepositoryTests
     {
         var repo = new InMemoryCustomerRepository();
         repo.Add(NewCustomer("Anna"));
-        var svc = new CrmService(repo, new NoteService(new InMemoryNoteRepository())());
+        var svc = new CrmService(repo, new NoteService(new InMemoryNoteRepository()));
 
         svc.Delete(1);
 
@@ -46,8 +45,8 @@ public class CrmServiceWithRepositoryTests
     [Fact]
     public void Two_services_with_separate_repositories_do_not_share_customers()
     {
-        var svc1 = new CrmService(new InMemoryCustomerRepository(), new NoteService(new InMemoryNoteRepository())());
-        var svc2 = new CrmService(new InMemoryCustomerRepository(), new NoteService(new InMemoryNoteRepository())());
+        var svc1 = new CrmService(new InMemoryCustomerRepository(), new NoteService(new InMemoryNoteRepository()));
+        var svc2 = new CrmService(new InMemoryCustomerRepository(), new NoteService(new InMemoryNoteRepository()));
 
         svc1.Add(NewCustomer("Anna"));
 
